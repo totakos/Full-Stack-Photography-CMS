@@ -1,0 +1,616 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<meta name="robots" content="noindex, nofollow" />
+<title>Admin · Aris Lefkadios CMS</title>
+<link rel="stylesheet" href="admin.css" />
+</head>
+<body>
+
+<!-- Loading state (shown until the session check resolves) -->
+<div id="admin-loading" class="admin-center">
+  <div class="admin-spinner" aria-hidden="true"></div>
+  <p>Checking access…</p>
+</div>
+
+<!-- Access gate (shown when not authenticated) -->
+<div id="admin-gate" class="admin-center hidden">
+  <div class="admin-gate-card">
+    <h1>Access required</h1>
+    <p>You need an active admin session to view this dashboard.</p>
+    <a class="admin-btn admin-btn-primary" href="../index.html">Return to site</a>
+  </div>
+</div>
+
+<!-- Dashboard shell (shown only when authenticated) -->
+<div id="admin-app" class="admin-app hidden">
+  <aside class="admin-sidebar">
+    <div class="admin-brand">
+      Aris <em>Lefkadios</em>
+      <span class="admin-brand-tag">CMS</span>
+    </div>
+
+    <nav class="admin-nav" aria-label="Admin sections">
+      <button class="admin-nav-item is-active" data-section="dashboard">Dashboard</button>
+      <button class="admin-nav-item" data-section="home">Home Content</button>
+      <button class="admin-nav-item" data-section="albums">Albums</button>
+      <button class="admin-nav-item" data-section="media">Collection</button>
+      <button class="admin-nav-item" data-section="threed">3D Assets</button>
+      <button class="admin-nav-item" data-section="messages">Contact Messages</button>
+    </nav>
+  </aside>
+
+  <div class="admin-main">
+    <header class="admin-topbar">
+      <h2 class="admin-page-title" id="admin-page-title">Dashboard</h2>
+      <div class="admin-user">
+        <span class="admin-user-email" id="admin-user-email">—</span>
+        <button class="admin-btn admin-btn-ghost" id="admin-logout">Log out</button>
+      </div>
+    </header>
+
+    <main class="admin-content">
+      <section class="admin-panel is-active" data-panel="dashboard">
+        <p class="admin-readonly-note">Dashboard</p>
+        <p>Welcome back<span id="admin-greeting-name"></span>. Use the sidebar to manage the available content areas.</p>
+        <div class="admin-cards">
+          <div class="admin-card"><h3>Home Content</h3><p>Hero, bio, footer &amp; socials.</p></div>
+          <div class="admin-card"><h3>Albums</h3><p>Collections shown in the carousel.</p></div>
+          <div class="admin-card"><h3>Collection</h3><p>Images, videos &amp; assets.</p></div>
+          <div class="admin-card"><h3>3D Assets</h3><p>Active carousel object.</p></div>
+          <div class="admin-card"><h3>Contact Messages</h3><p>Inbox from the public form.</p></div>
+        </div>
+      </section>
+
+      <section class="admin-panel" data-panel="home">
+        <form class="home-form" id="home-content-form" novalidate>
+            <div class="home-form-head">
+              <div>
+                <p class="admin-readonly-note">Editable</p>
+                <h3>Home Content</h3>
+              </div>
+              <button class="admin-btn admin-btn-primary" type="submit" id="home-content-save">Save changes</button>
+            </div>
+
+            <p class="home-form-state hidden" id="home-content-loading">Loading home content...</p>
+            <p class="home-form-state home-form-error hidden" id="home-content-error" role="alert"></p>
+            <p class="home-form-state home-form-success hidden" id="home-content-success" role="status" aria-live="polite"></p>
+
+            <fieldset class="admin-form-section">
+              <legend>Homepage hero</legend>
+              <div class="admin-form-grid">
+                <label class="admin-form-field">
+                  <span>Hero overline</span>
+                  <input type="text" id="home-hero-overline" name="heroOverline" maxlength="150" required />
+                </label>
+                <label class="admin-form-field">
+                  <span>Hero title</span>
+                  <input type="text" id="home-hero-title" name="heroTitle" maxlength="150" required />
+                </label>
+                <label class="admin-form-field">
+                  <span>Hero highlighted word</span>
+                  <input type="text" id="home-hero-highlighted-word" name="heroHighlightedWord" maxlength="150" />
+                </label>
+                <label class="admin-form-field admin-form-field-wide">
+                  <span>Hero subtitle</span>
+                  <textarea id="home-hero-subtitle" name="heroSubtitle" rows="3" maxlength="500" required></textarea>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="admin-form-section">
+              <legend>Homepage bio</legend>
+              <div class="admin-form-grid">
+                <label class="admin-form-field">
+                  <span>Bio title</span>
+                  <input type="text" id="home-bio-title" name="bioTitle" maxlength="150" required />
+                </label>
+                <label class="admin-form-field admin-form-field-wide">
+                  <span>Bio quote</span>
+                  <textarea id="home-bio-quote" name="bioQuote" rows="3" maxlength="500" required></textarea>
+                </label>
+                <label class="admin-form-field admin-form-field-wide">
+                  <span>Bio text</span>
+                  <textarea id="home-bio-text" name="bioText" rows="7" maxlength="3000" required></textarea>
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="admin-form-section">
+              <legend>Brand, nav and footer</legend>
+              <div class="admin-form-grid">
+                <label class="admin-form-field">
+                  <span>Brand first name</span>
+                  <input type="text" id="home-brand-first-name" name="brandFirstName" maxlength="150" required />
+                </label>
+                <label class="admin-form-field">
+                  <span>Brand last name</span>
+                  <input type="text" id="home-brand-last-name" name="brandLastName" maxlength="150" required />
+                </label>
+                <label class="admin-form-field">
+                  <span>Contact email</span>
+                  <input type="email" id="home-contact-email" name="contactEmail" maxlength="150" required />
+                </label>
+                <label class="admin-form-field">
+                  <span>Instagram URL</span>
+                  <input type="text" id="home-instagram-url" name="instagramUrl" maxlength="500" inputmode="url" />
+                </label>
+                <label class="admin-form-field">
+                  <span>Behance URL</span>
+                  <input type="text" id="home-behance-url" name="behanceUrl" maxlength="500" inputmode="url" />
+                </label>
+                <label class="admin-form-field">
+                  <span>Footer copyright</span>
+                  <input type="text" id="home-footer-copyright" name="footerCopyright" maxlength="150" required />
+                </label>
+              </div>
+            </fieldset>
+
+            <fieldset class="admin-form-section">
+              <legend>Media</legend>
+              <div class="home-media-grid">
+              <div class="home-media-item">
+                <span class="home-media-title">Hero Video</span>
+                <input type="hidden" id="home-hero-video-asset-id" name="heroVideoAssetId" />
+                <video id="home-hero-video-preview" class="home-media-image hidden" controls preload="metadata" muted playsinline></video>
+                <a id="home-hero-video-link" target="_blank" rel="noopener">No asset selected</a>
+                <div class="home-media-actions">
+                  <button class="admin-btn admin-btn-ghost" type="button" id="home-hero-video-select">Select video</button>
+                  <button class="admin-btn admin-btn-ghost" type="button" id="home-hero-video-remove">Remove</button>
+                </div>
+              </div>
+              <div class="home-media-item">
+                <span class="home-media-title">Hero Poster Image</span>
+                <input type="hidden" id="home-hero-poster-asset-id" name="heroPosterAssetId" />
+                <img id="home-hero-poster-preview" class="home-media-image hidden" alt="" />
+                <a id="home-hero-poster-link" target="_blank" rel="noopener">No asset selected</a>
+                <div class="home-media-actions">
+                  <button class="admin-btn admin-btn-ghost" type="button" id="home-hero-poster-select">Select image</button>
+                  <button class="admin-btn admin-btn-ghost" type="button" id="home-hero-poster-remove">Remove</button>
+                </div>
+              </div>
+              <div class="home-media-item">
+                <span class="home-media-title">Bio Portrait Image</span>
+                <input type="hidden" id="home-bio-portrait-asset-id" name="bioPortraitAssetId" />
+                <img id="home-bio-portrait-preview" class="home-media-image hidden" alt="" />
+                <a id="home-bio-portrait-link" target="_blank" rel="noopener">No asset selected</a>
+                <div class="home-media-actions">
+                  <button class="admin-btn admin-btn-ghost" type="button" id="home-bio-portrait-select">Select image</button>
+                  <button class="admin-btn admin-btn-ghost" type="button" id="home-bio-portrait-remove">Remove</button>
+                </div>
+              </div>
+              </div>
+            </fieldset>
+          </form>
+      </section>
+
+      <section class="admin-panel" data-panel="albums">
+        <div class="albums-manager" id="albums-manager">
+          <div class="albums-head">
+            <div>
+              <p class="admin-readonly-note">Manager</p>
+              <h3>Albums</h3>
+            </div>
+            <div class="albums-head-actions">
+              <button class="admin-btn admin-btn-ghost" id="albums-refresh" type="button">Refresh</button>
+              <button class="admin-btn admin-btn-primary" id="album-create" type="button">Create Album</button>
+            </div>
+          </div>
+
+          <p class="albums-state albums-error hidden" id="albums-error" role="alert"></p>
+          <p class="albums-state albums-success hidden" id="albums-success" role="status" aria-live="polite"></p>
+
+          <div class="albums-layout">
+            <div class="albums-list-panel">
+              <p class="albums-state hidden" id="albums-loading">Loading albums...</p>
+              <p class="albums-state hidden" id="albums-empty">No albums yet.</p>
+              <ul class="albums-list" id="albums-list"></ul>
+            </div>
+
+            <form class="album-form" id="album-form">
+              <div class="album-form-head">
+                <div>
+                  <p class="admin-readonly-note" id="album-form-mode">Create</p>
+                  <h3 id="album-form-title">New Album</h3>
+                </div>
+                <button class="admin-btn admin-btn-ghost" id="album-cancel" type="button">Clear</button>
+              </div>
+
+              <input type="hidden" id="album-id" />
+              <input type="hidden" id="album-cover-asset-id" />
+
+              <div class="admin-form-grid">
+                <label class="admin-form-field">
+                  <span>Title</span>
+                  <input type="text" id="album-title" maxlength="150" required />
+                </label>
+                <label class="admin-form-field">
+                  <span>Label</span>
+                  <input type="text" id="album-label" maxlength="150" required />
+                </label>
+                <label class="admin-form-field">
+                  <span>Slug</span>
+                  <input type="text" id="album-slug" maxlength="120" />
+                </label>
+                <label class="admin-form-field">
+                  <span>Order index</span>
+                  <input type="number" id="album-order-index" min="0" max="100000" step="1" />
+                </label>
+                <label class="admin-form-field admin-form-field-wide">
+                  <span>Description</span>
+                  <textarea id="album-description" rows="3" maxlength="1000"></textarea>
+                </label>
+                <div class="album-toggles">
+                  <label class="album-toggle">
+                    <input type="checkbox" id="album-is-published" />
+                    <span>Published</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="album-cover-card">
+                <span class="album-cover-title">Cover image</span>
+                <img id="album-cover-preview" class="album-cover-preview hidden" alt="" />
+                <a id="album-cover-link" target="_blank" rel="noopener">No cover selected</a>
+                <div class="album-cover-actions">
+                  <button class="admin-btn admin-btn-ghost" id="album-cover-select" type="button">Select image</button>
+                  <button class="admin-btn admin-btn-ghost" id="album-cover-remove" type="button">Remove</button>
+                </div>
+              </div>
+
+              <div class="album-media-card" id="album-editor-photos-card">
+                <div class="album-background-head">
+                  <span class="album-cover-title">Gallery photos</span>
+                  <div class="album-background-actions">
+                    <button class="admin-btn admin-btn-ghost" id="album-editor-photos-refresh" type="button">Refresh</button>
+                    <button class="admin-btn admin-btn-ghost" id="album-editor-photos-add" type="button">Add from Collection</button>
+                  </div>
+                </div>
+                <input class="hidden" type="file" id="album-editor-photos-file-input" accept="image/jpeg,image/png,image/webp" multiple />
+                <div class="album-editor-dropzone" id="album-editor-photos-dropzone" tabindex="0" role="button" aria-controls="album-editor-photos-file-input">
+                  <div class="media-dropzone-main">
+                    <strong>Drop gallery photos here</strong>
+                    <span>JPG, PNG or WebP uploads attach to this album automatically.</span>
+                  </div>
+                  <button class="admin-btn admin-btn-ghost" id="album-editor-photos-choose" type="button">Choose files</button>
+                </div>
+                <ul class="album-upload-queue hidden" id="album-editor-photos-upload-queue" aria-live="polite"></ul>
+                <p class="albums-state hidden" id="album-editor-photos-unsaved">Save the album before adding photos.</p>
+                <p class="albums-state albums-error hidden" id="album-editor-photos-error" role="alert"></p>
+                <p class="albums-state albums-success hidden" id="album-editor-photos-success" role="status" aria-live="polite"></p>
+                <p class="albums-state hidden" id="album-editor-photos-loading">Loading gallery photos...</p>
+                <p class="albums-state hidden" id="album-editor-photos-empty">No gallery photos selected.</p>
+                <ul class="album-editor-photo-list hidden" id="album-editor-photos-list"></ul>
+              </div>
+
+              <div class="album-form-actions">
+                <button class="admin-btn admin-btn-primary" id="album-save" type="submit">Save album</button>
+                <button class="admin-btn admin-btn-danger hidden" id="album-delete" type="button">Delete</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel" data-panel="media">
+        <div class="media-library" id="media-library">
+          <div class="media-head">
+            <div>
+              <p class="admin-readonly-note">Library</p>
+              <h3>Collection</h3>
+            </div>
+            <button class="admin-btn admin-btn-ghost" id="media-refresh" type="button">Refresh</button>
+          </div>
+
+          <form class="media-upload" id="media-upload-form">
+            <input type="hidden" id="media-upload-type" name="type" value="IMAGE" />
+            <input class="hidden" type="file" id="media-file-input" name="file" accept="image/jpeg,image/png,image/webp" multiple />
+
+            <div class="media-kinds" id="media-kinds" role="tablist" aria-label="Upload type">
+              <button type="button" class="media-kind is-active" data-kind="IMAGE">Image</button>
+              <button type="button" class="media-kind" data-kind="VIDEO">Video</button>
+              <button type="button" class="media-kind" data-kind="MODEL_3D">3D Model</button>
+            </div>
+
+            <div class="media-dropzone" id="media-dropzone" tabindex="0" role="button" aria-controls="media-file-input">
+              <div class="media-dropzone-main">
+                <strong id="media-dropzone-title">Drop images here</strong>
+                <span id="media-selected-file">JPG, PNG or WebP up to 10MB each. Upload starts automatically.</span>
+              </div>
+              <button class="admin-btn admin-btn-ghost" id="media-choose-file" type="button">Choose files</button>
+            </div>
+
+            <div class="media-upload-row">
+              <label class="admin-form-field media-alt-field">
+                <span>Alt text</span>
+                <input type="text" id="media-alt-text" name="altText" maxlength="300" />
+              </label>
+            </div>
+
+            <ul class="media-upload-queue hidden" id="media-upload-queue" aria-live="polite"></ul>
+          </form>
+
+          <p class="media-state media-error hidden" id="media-error" role="alert"></p>
+          <p class="media-state media-success hidden" id="media-success" role="status" aria-live="polite"></p>
+
+          <div class="media-toolbar">
+            <div class="media-filters" id="media-filters">
+              <button class="media-filter is-active" type="button" data-type="">All</button>
+              <button class="media-filter" type="button" data-type="IMAGE">Images</button>
+              <button class="media-filter" type="button" data-type="VIDEO">Videos</button>
+              <button class="media-filter" type="button" data-type="MODEL_3D">3D</button>
+            </div>
+            <span class="media-count" id="media-count"></span>
+          </div>
+
+          <p class="media-state hidden" id="media-loading">Loading media...</p>
+          <p class="media-state hidden" id="media-empty">No media assets yet.</p>
+
+          <ul class="media-grid" id="media-grid"></ul>
+
+          <div class="media-pager hidden" id="media-pager">
+            <button class="admin-btn admin-btn-ghost" id="media-prev" type="button">Prev</button>
+            <span class="media-pageinfo" id="media-pageinfo"></span>
+            <button class="admin-btn admin-btn-ghost" id="media-next" type="button">Next</button>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel" data-panel="threed">
+        <div class="threed-manager" id="threed-manager">
+          <div class="threed-head">
+            <div>
+              <p class="admin-readonly-note">Manager</p>
+              <h3>3D Assets</h3>
+            </div>
+            <div class="threed-head-actions">
+              <button class="admin-btn admin-btn-ghost" id="threed-refresh" type="button">Refresh</button>
+              <button class="admin-btn admin-btn-primary" id="threed-create" type="button">Create 3D Asset</button>
+            </div>
+          </div>
+
+          <p class="threed-state threed-error hidden" id="threed-error" role="alert"></p>
+          <p class="threed-state threed-success hidden" id="threed-success" role="status" aria-live="polite"></p>
+
+          <div class="threed-layout">
+            <div class="threed-list-panel">
+              <p class="threed-state hidden" id="threed-loading">Loading 3D assets...</p>
+              <p class="threed-state hidden" id="threed-empty">No 3D assets yet. Upload a GLB/GLTF in Collection, then create an entry here.</p>
+              <ul class="threed-list" id="threed-list"></ul>
+            </div>
+
+            <form class="threed-form" id="threed-form">
+              <div class="threed-form-head">
+                <div>
+                  <p class="admin-readonly-note" id="threed-form-mode">Create</p>
+                  <h3 id="threed-form-title">New 3D Asset</h3>
+                </div>
+                <button class="admin-btn admin-btn-ghost" id="threed-cancel" type="button">Clear</button>
+              </div>
+
+              <input type="hidden" id="threed-id" />
+              <input type="hidden" id="threed-model-asset-id" />
+              <input type="hidden" id="threed-thumbnail-asset-id" />
+
+              <div class="admin-form-grid">
+                <label class="admin-form-field admin-form-field-wide">
+                  <span>Name</span>
+                  <input type="text" id="threed-name" maxlength="150" required />
+                </label>
+                <label class="admin-form-field admin-form-field-wide">
+                  <span>Description</span>
+                  <textarea id="threed-description" rows="3" maxlength="500"></textarea>
+                </label>
+                <div class="threed-toggles">
+                  <label class="album-toggle">
+                    <input type="checkbox" id="threed-is-published" />
+                    <span>Published</span>
+                  </label>
+                </div>
+              </div>
+
+              <div class="threed-asset-card">
+                <span class="threed-asset-title">Model file (GLB/GLTF)</span>
+                <div class="threed-model-summary" id="threed-model-summary">No model selected</div>
+                <a id="threed-model-link" target="_blank" rel="noopener">No model selected</a>
+                <div class="threed-asset-actions">
+                  <button class="admin-btn admin-btn-ghost" id="threed-model-select" type="button">Select model</button>
+                  <button class="admin-btn admin-btn-ghost" id="threed-model-remove" type="button">Remove</button>
+                </div>
+              </div>
+
+              <div class="threed-asset-card">
+                <span class="threed-asset-title">Thumbnail image (optional)</span>
+                <img id="threed-thumbnail-preview" class="threed-thumbnail-preview hidden" alt="" />
+                <a id="threed-thumbnail-link" target="_blank" rel="noopener">No thumbnail selected</a>
+                <div class="threed-asset-actions">
+                  <button class="admin-btn admin-btn-ghost" id="threed-thumbnail-select" type="button">Select image</button>
+                  <button class="admin-btn admin-btn-ghost" id="threed-thumbnail-remove" type="button">Remove</button>
+                </div>
+              </div>
+
+              <div class="threed-form-actions">
+                <button class="admin-btn admin-btn-primary" id="threed-save" type="submit">Save 3D asset</button>
+                <button class="admin-btn admin-btn-ghost hidden" id="threed-activate" type="button">Activate</button>
+                <button class="admin-btn admin-btn-danger hidden" id="threed-delete" type="button">Delete</button>
+              </div>
+            </form>
+          </div>
+        </div>
+      </section>
+
+      <section class="admin-panel" data-panel="messages">
+        <div class="msg-toolbar">
+          <div class="msg-filters" id="msg-filters">
+            <button class="msg-filter is-active" data-filter="">All</button>
+            <button class="msg-filter" data-filter="NEW">New</button>
+            <button class="msg-filter" data-filter="READ">Read</button>
+            <button class="msg-filter" data-filter="ARCHIVED">Archived</button>
+          </div>
+          <button class="admin-btn admin-btn-ghost" id="msg-refresh">Refresh</button>
+        </div>
+
+        <p class="msg-state hidden" id="msg-loading">Loading messages…</p>
+        <p class="msg-state msg-state-error hidden" id="msg-error">Could not load messages. Try again.</p>
+        <p class="msg-state hidden" id="msg-empty">No messages here.</p>
+
+        <ul class="msg-list" id="msg-list"></ul>
+
+        <div class="msg-pager hidden" id="msg-pager">
+          <button class="admin-btn admin-btn-ghost" id="msg-prev">‹ Prev</button>
+          <span class="msg-pageinfo" id="msg-pageinfo"></span>
+          <button class="admin-btn admin-btn-ghost" id="msg-next">Next ›</button>
+        </div>
+      </section>
+
+    </main>
+  </div>
+</div>
+
+<!-- Contact message detail modal -->
+<div class="msg-modal hidden" id="msg-modal">
+  <div class="msg-modal-backdrop" data-close></div>
+  <div class="msg-modal-card" role="dialog" aria-modal="true" aria-labelledby="msg-detail-name">
+    <button class="msg-modal-close" data-close aria-label="Close">×</button>
+    <div class="msg-detail-head">
+      <h3 id="msg-detail-name"></h3>
+      <a class="msg-detail-email" id="msg-detail-email"></a>
+      <div class="msg-detail-sub">
+        <span class="msg-badge" id="msg-detail-status"></span>
+        <span class="msg-detail-date" id="msg-detail-date"></span>
+      </div>
+    </div>
+    <p class="msg-detail-body" id="msg-detail-body"></p>
+    <div class="msg-detail-actions">
+      <button class="admin-btn admin-btn-ghost" id="msg-action-read">Mark as read</button>
+      <button class="admin-btn admin-btn-ghost" id="msg-action-archive">Archive</button>
+      <button class="admin-btn admin-btn-danger" id="msg-action-delete">Delete</button>
+    </div>
+  </div>
+</div>
+
+<!-- Album cover image picker modal -->
+<div class="album-picker-modal hidden" id="album-cover-picker-modal">
+  <div class="album-picker-backdrop" data-album-picker-close></div>
+  <div class="album-picker-card" role="dialog" aria-modal="true" aria-labelledby="album-cover-picker-title">
+    <button class="album-picker-close" data-album-picker-close aria-label="Close">&times;</button>
+    <div class="album-picker-head">
+      <div>
+        <p class="admin-readonly-note">Images</p>
+        <h3 id="album-cover-picker-title">Select cover image</h3>
+      </div>
+      <button class="admin-btn admin-btn-ghost" id="album-cover-picker-refresh" type="button">Refresh</button>
+    </div>
+    <p class="album-picker-state hidden" id="album-cover-picker-loading">Loading images...</p>
+    <p class="album-picker-state album-picker-error hidden" id="album-cover-picker-error" role="alert"></p>
+    <p class="album-picker-state hidden" id="album-cover-picker-empty">No uploaded images yet.</p>
+    <ul class="album-picker-grid" id="album-cover-picker-grid"></ul>
+  </div>
+</div>
+
+<!-- Home media image picker modal -->
+<div class="home-picker-modal hidden" id="home-media-picker-modal">
+  <div class="home-picker-backdrop" data-home-picker-close></div>
+  <div class="home-picker-card" role="dialog" aria-modal="true" aria-labelledby="home-media-picker-title">
+    <button class="home-picker-close" data-home-picker-close aria-label="Close">&times;</button>
+    <div class="home-picker-head">
+      <div>
+        <p class="admin-readonly-note">Images</p>
+        <h3 id="home-media-picker-title">Select image</h3>
+      </div>
+      <button class="admin-btn admin-btn-ghost" id="home-media-picker-refresh" type="button">Refresh</button>
+    </div>
+    <p class="home-picker-state hidden" id="home-media-picker-loading">Loading images...</p>
+    <p class="home-picker-state home-picker-error hidden" id="home-media-picker-error" role="alert"></p>
+    <p class="home-picker-state hidden" id="home-media-picker-empty">No uploaded images yet.</p>
+    <ul class="home-picker-grid" id="home-media-picker-grid"></ul>
+  </div>
+</div>
+
+<!-- Album photos manager modal -->
+<div class="album-photos-modal hidden" id="album-photos-modal">
+  <div class="album-photos-backdrop" data-photos-close></div>
+  <div class="album-photos-card" role="dialog" aria-modal="true" aria-labelledby="album-photos-title">
+    <button class="album-photos-close" data-photos-close aria-label="Close">&times;</button>
+    <div class="album-photos-head">
+      <div>
+        <p class="admin-readonly-note">Photos</p>
+        <h3 id="album-photos-title">Album photos</h3>
+      </div>
+      <div class="album-photos-head-actions">
+        <button class="admin-btn admin-btn-ghost" id="album-photos-refresh" type="button">Refresh</button>
+        <button class="admin-btn admin-btn-primary" id="album-photos-add" type="button">Add from Library</button>
+      </div>
+    </div>
+
+    <p class="album-photos-state album-photos-error hidden" id="album-photos-error" role="alert"></p>
+    <p class="album-photos-state album-photos-success hidden" id="album-photos-success" role="status" aria-live="polite"></p>
+    <p class="album-photos-state hidden" id="album-photos-loading">Loading photos...</p>
+    <p class="album-photos-state hidden" id="album-photos-empty">No photos in this album yet.</p>
+
+    <ul class="album-photos-grid" id="album-photos-grid"></ul>
+  </div>
+</div>
+
+<!-- Hero video picker modal (Home Content panel) -->
+<div class="album-picker-modal hidden" id="hero-video-picker-modal">
+  <div class="album-picker-backdrop" data-hero-video-picker-close></div>
+  <div class="album-picker-card" role="dialog" aria-modal="true" aria-labelledby="hero-video-picker-title">
+    <button class="album-picker-close" data-hero-video-picker-close aria-label="Close">&times;</button>
+    <div class="album-picker-head">
+      <div>
+        <p class="admin-readonly-note">Videos</p>
+        <h3 id="hero-video-picker-title">Select hero video</h3>
+      </div>
+      <button class="admin-btn admin-btn-ghost" id="hero-video-picker-refresh" type="button">Refresh</button>
+    </div>
+    <p class="album-picker-state hidden" id="hero-video-picker-loading">Loading...</p>
+    <p class="album-picker-state album-picker-error hidden" id="hero-video-picker-error" role="alert"></p>
+    <p class="album-picker-state hidden" id="hero-video-picker-empty">No video assets yet.</p>
+    <ul class="album-picker-grid" id="hero-video-picker-grid"></ul>
+  </div>
+</div>
+
+<!-- 3D asset model / thumbnail picker modal -->
+<div class="album-picker-modal hidden" id="threed-picker-modal">
+  <div class="album-picker-backdrop" data-threed-picker-close></div>
+  <div class="album-picker-card" role="dialog" aria-modal="true" aria-labelledby="threed-picker-title">
+    <button class="album-picker-close" data-threed-picker-close aria-label="Close">&times;</button>
+    <div class="album-picker-head">
+      <div>
+        <p class="admin-readonly-note" id="threed-picker-kind">3D Models</p>
+        <h3 id="threed-picker-title">Select model</h3>
+      </div>
+      <button class="admin-btn admin-btn-ghost" id="threed-picker-refresh" type="button">Refresh</button>
+    </div>
+    <p class="album-picker-state hidden" id="threed-picker-loading">Loading assets...</p>
+    <p class="album-picker-state album-picker-error hidden" id="threed-picker-error" role="alert"></p>
+    <p class="album-picker-state hidden" id="threed-picker-empty">No assets yet.</p>
+    <ul class="album-picker-grid" id="threed-picker-grid"></ul>
+  </div>
+</div>
+
+<!-- Album photo picker modal (select images from the library to add) -->
+<div class="album-picker-modal hidden" id="album-photo-picker-modal">
+  <div class="album-picker-backdrop" data-photo-picker-close></div>
+  <div class="album-picker-card" role="dialog" aria-modal="true" aria-labelledby="album-photo-picker-title">
+    <button class="album-picker-close" data-photo-picker-close aria-label="Close">&times;</button>
+    <div class="album-picker-head">
+      <div>
+        <p class="admin-readonly-note">Images</p>
+        <h3 id="album-photo-picker-title">Add photos to album</h3>
+      </div>
+      <button class="admin-btn admin-btn-ghost" id="album-photo-picker-refresh" type="button">Refresh</button>
+    </div>
+    <p class="album-picker-state hidden" id="album-photo-picker-loading">Loading images...</p>
+    <p class="album-picker-state album-picker-error hidden" id="album-photo-picker-error" role="alert"></p>
+    <p class="album-picker-state hidden" id="album-photo-picker-empty">No uploaded images yet.</p>
+    <ul class="album-picker-grid" id="album-photo-picker-grid"></ul>
+  </div>
+</div>
+
+<script type="module" src="admin.js"></script>
+</body>
+</html>

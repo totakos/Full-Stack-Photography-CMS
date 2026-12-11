@@ -1,0 +1,2 @@
+ALTER TABLE "Album" DROP COLUMN IF EXISTS "isFeatured";
+ALTER TABLE "VideoItem" DROP COLUMN IF EXISTS "isFeatured";

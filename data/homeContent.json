@@ -1,0 +1,32 @@
+{
+  "logo": {
+    "name": "Aris",
+    "accent": "Lefkadios"
+  },
+  "nav": [
+    { "label": "Συλλογές", "href": "#albums" },
+    { "label": "Bio", "href": "#bio" },
+    { "label": "Επικοινωνία", "href": "#contact" }
+  ],
+  "hero": {
+    "overline": "Landscape · Wildlife · Travel",
+    "title": "Stories of {highlight} places.",
+    "highlight": "silent",
+    "subtitle": "Φωτογραφία τοπίου & ταξιδιού — από τα βάθη του ωκεανού έως τις κορυφές των Άλπεων.",
+    "videoUrl": "https://cdn.pixabay.com/video/2022/10/24/136625-763662148_large.mp4",
+    "poster": "https://images.unsplash.com/photo-1506905925346-21bda4d32df4?w=1920&q=85"
+  },
+  "bio": {
+    "title": { "name": "Aris", "accent": "Lefkadios" },
+    "quote": "«Το τοπίο δεν φωτογραφίζεται. Σε αφήνει να μείνεις λίγο μαζί του και μετά σε διώχνει.»",
+    "text": "Φωτογράφος τοπίου και ταξιδιού με βάση την Αθήνα, 15 χρόνια πίσω από τον φακό σε 42 χώρες. Δουλειές δημοσιευμένες σε National Geographic Ελλάδος, Outdoor Photographer και Sidetracked Magazine.",
+    "portrait": "https://images.unsplash.com/photo-1502920917128-1aa500764cbd?w=400&q=85"
+  },
+  "footer": {
+    "email": "aris@lefkadios.gr",
+    "socials": [
+      { "label": "Instagram", "href": "#" },
+      { "label": "Behance", "href": "#" }
+    ]
+  }
+}

@@ -1,0 +1,175 @@
+/* ---------- ALBUMS 3D ---------- */
+.albums-3d {
+  height: 100vh;
+  min-height: 700px;
+  display: flex;
+  flex-direction: column;
+  padding: 6rem 3rem 3rem;
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(180deg, var(--bg) 0%, var(--bg) 62%, var(--surface) 100%);
+}
+.albums-bg-layer {
+  position: absolute;
+  inset: -0.75rem;
+  z-index: 0;
+  background-position: center;
+  background-size: cover;
+  opacity: 0;
+  transform: scale(1.025);
+  filter: none;
+  transition: opacity 0.9s ease;
+  pointer-events: none;
+}
+.albums-bg-layer.is-active {
+  opacity: 0.18;
+}
+.albums-bg-layer video {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+.albums-bg-layer::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(180deg, rgba(12,31,28,0.72) 0%, rgba(12,31,28,0.54) 48%, rgba(12,31,28,0.86) 100%);
+}
+.albums-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-end;
+  margin-bottom: 1rem;
+  flex-shrink: 0;
+  position: relative;
+  z-index: 5;
+}
+.section-label {
+  font-size: 0.72rem;
+  letter-spacing: 0.45em;
+  text-transform: uppercase;
+  color: var(--accent);
+  margin-bottom: 1rem;
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+}
+.section-label::before { content: ''; width: 32px; height: 1px; background: var(--accent); }
+.section-title {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(1.75rem, 3.5vw, 2.75rem);
+  line-height: 1.05;
+  letter-spacing: -0.015em;
+}
+.section-title em { font-style: italic; color: var(--accent); }
+.albums-counter {
+  font-family: var(--display);
+  font-style: italic;
+  color: var(--text-muted);
+  font-size: 0.95rem;
+}
+.albums-counter span { color: var(--accent); }
+
+.stage {
+  position: relative;
+  flex: 1;
+  margin: 0 -3rem;
+  min-height: 0;
+}
+#three-canvas {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  z-index: 1;
+  display: block;
+}
+.stage::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  z-index: 2;
+  background: linear-gradient(90deg, var(--bg) 0%, transparent 12%, transparent 88%, var(--bg) 100%);
+}
+
+.arrow {
+  position: absolute;
+  top: 50%;
+  transform: translateY(-50%);
+  z-index: 6;
+  background: rgba(12, 31, 28, 0.35);
+  backdrop-filter: blur(10px);
+  border: 1px solid var(--border-strong);
+  color: var(--text);
+  width: 64px;
+  height: 64px;
+  border-radius: 50%;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  transition: all 0.4s ease;
+}
+.arrow svg { width: 22px; height: 22px; transition: transform 0.3s ease; }
+.arrow:hover {
+  background: var(--accent);
+  color: var(--bg);
+  border-color: var(--accent);
+}
+.arrow-left { left: 4rem; }
+.arrow-right { right: 4rem; }
+.arrow-left:hover svg { transform: translateX(-3px); }
+.arrow-right:hover svg { transform: translateX(3px); }
+
+.album-info {
+  position: relative;
+  z-index: 5;
+  text-align: center;
+  padding-top: 1.5rem;
+  flex-shrink: 0;
+}
+.album-number {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.85rem;
+  color: var(--accent);
+  margin-bottom: 0.5rem;
+  letter-spacing: 0.2em;
+}
+.album-name {
+  font-family: var(--display);
+  font-weight: 300;
+  font-size: clamp(2rem, 4.5vw, 3.5rem);
+  line-height: 1;
+  letter-spacing: -0.01em;
+  margin-bottom: 0.5rem;
+  transition: opacity 0.4s ease, transform 0.4s ease;
+}
+.album-count {
+  font-size: 0.75rem;
+  letter-spacing: 0.3em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+  transition: opacity 0.4s ease;
+}
+.album-name.swapping, .album-count.swapping { opacity: 0; transform: translateY(8px); }
+
+.dots {
+  display: flex;
+  justify-content: center;
+  gap: 14px;
+  margin-top: 1.5rem;
+}
+.dot {
+  width: 24px;
+  height: 1px;
+  background: var(--border-strong);
+  transition: all 0.4s ease;
+  cursor: pointer;
+  border: none;
+  padding: 0;
+}
+.dot.active { background: var(--accent); width: 40px; }

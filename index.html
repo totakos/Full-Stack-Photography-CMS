@@ -1,0 +1,104 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Aris Lefkadios — Landscape & Travel Photography</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/nav.css">
+<link rel="stylesheet" href="css/hero.css">
+<link rel="stylesheet" href="css/albums.css">
+<link rel="stylesheet" href="css/bio.css">
+<link rel="stylesheet" href="css/footer.css">
+<link rel="stylesheet" href="css/films.css">
+<link rel="stylesheet" href="css/responsive.css">
+</head>
+<body>
+
+<nav id="nav">
+  <div class="logo" id="logo"></div>
+  <ul class="nav-links" id="nav-links"></ul>
+</nav>
+
+<!-- HERO -->
+<section class="hero" id="hero">
+  <video id="hero-video" autoplay muted loop playsinline></video>
+  <div class="hero-content">
+    <div class="hero-overline" id="hero-overline"></div>
+    <h1 id="hero-title"></h1>
+    <p class="hero-sub" id="hero-sub"></p>
+  </div>
+  <a href="#albums" class="scroll-hint">Scroll</a>
+</section>
+
+<!-- ALBUMS 3D -->
+<section id="albums" class="albums-3d">
+  <div class="albums-header">
+    <div>
+      <div class="section-label">Συλλογές</div>
+      <h2 class="section-title">Τρεις κόσμοι, <em>μια ματιά</em>.</h2>
+    </div>
+  </div>
+
+  <div class="stage">
+    <canvas id="three-canvas"></canvas>
+
+    <button class="arrow arrow-left" id="prev-btn" aria-label="Προηγούμενη συλλογή">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M15 6l-6 6 6 6"/></svg>
+    </button>
+    <button class="arrow arrow-right" id="next-btn" aria-label="Επόμενη συλλογή">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"><path d="M9 6l6 6-6 6"/></svg>
+    </button>
+  </div>
+
+  <div class="album-info">
+    <div class="album-number" id="album-number-text"></div>
+    <h3 class="album-name" id="album-name-text"></h3>
+    <p class="album-count" id="album-count-text"></p>
+  </div>
+</section>
+
+<!-- BIO -->
+<section id="bio" class="bio">
+  <div class="bio-content reveal">
+    <div class="bio-portrait" id="bio-portrait"></div>
+    <div class="section-label">Bio</div>
+    <h2 class="section-title" id="bio-title"></h2>
+    <p class="lead" id="bio-quote"></p>
+    <p id="bio-text"></p>
+  </div>
+</section>
+
+<!-- FILMS -->
+<section id="films" class="films hidden">
+  <div class="films-inner reveal">
+    <div class="section-label">Films</div>
+    <h2 class="section-title">Κινούμενες <em>ιστορίες</em>.</h2>
+  </div>
+  <div class="films-grid" id="films-grid"></div>
+</section>
+
+<footer>
+  <div>© 2026 Aris Lefkadios</div>
+  <a class="footer-email" id="footer-email"></a>
+  <div class="socials" id="footer-socials"></div>
+</footer>
+
+<!-- Film player modal -->
+<div class="film-modal hidden" id="film-modal" role="dialog" aria-modal="true" aria-label="Προβολή βίντεο">
+  <div class="film-modal-backdrop" data-film-close></div>
+  <button class="film-modal-close" id="film-modal-close" type="button" aria-label="Κλείσιμο">&times;</button>
+  <div class="film-modal-stage">
+    <video class="film-modal-video" id="film-modal-video" controls playsinline preload="metadata"></video>
+    <p class="film-modal-title" id="film-modal-title"></p>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/three.js/r128/three.min.js"></script>
+<script type="module" src="js/main.js"></script>
+</body>
+</html>

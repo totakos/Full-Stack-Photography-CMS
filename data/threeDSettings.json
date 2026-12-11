@@ -1,0 +1,13 @@
+{
+  "activeObject": "camera",
+  "scene": {
+    "cameraPosition": { "x": 0, "y": 0.6, "z": 7 },
+    "ringRadiusMin": 3.1,
+    "frontZ": 1.5,
+    "card": {
+      "width": 2.6,
+      "height": 3.5,
+      "gap": 0.7
+    }
+  }
+}

@@ -1,0 +1,27 @@
+/* ---------- FOOTER ---------- */
+footer {
+  padding: 3rem;
+  background: var(--bg);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.78rem;
+  color: var(--text-dim);
+}
+footer a {
+  color: var(--text-muted);
+  text-decoration: none;
+  transition: color 0.3s;
+}
+footer a:hover { color: var(--accent); }
+.socials { display: flex; gap: 2rem; }
+.socials a {
+  letter-spacing: 0.2em;
+  text-transform: uppercase;
+  font-size: 0.72rem;
+}
+.footer-email {
+  font-family: var(--display);
+  font-style: italic;
+  font-size: 0.95rem;
+}

@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="el">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>Συλλογή — Aris Lefkadios</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:ital,opsz,wght@0,9..144,300;0,9..144,400;0,9..144,500;1,9..144,300;1,9..144,400&family=Manrope:wght@300;400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/variables.css">
+<link rel="stylesheet" href="css/base.css">
+<link rel="stylesheet" href="css/album.css">
+</head>
+<body class="album-page">
+
+<header class="album-nav">
+  <a class="album-logo" href="index.html">Aris <em>Lefkadios</em></a>
+  <a class="album-back" href="index.html#albums">← Συλλογές</a>
+</header>
+
+<main class="album-main">
+  <p class="album-status" id="album-loading">Φόρτωση συλλογής…</p>
+
+  <section class="album-status album-status-block hidden" id="album-error">
+    <h1>Κάτι πήγε στραβά</h1>
+    <p>Δεν ήταν δυνατή η φόρτωση της συλλογής.</p>
+    <a class="album-status-link" href="index.html#albums">Επιστροφή στις συλλογές</a>
+  </section>
+
+  <section class="album-status album-status-block hidden" id="album-notfound">
+    <h1>Η συλλογή δεν βρέθηκε</h1>
+    <p>Η συλλογή που ζητήσατε δεν υπάρχει ή δεν είναι διαθέσιμη.</p>
+    <a class="album-status-link" href="index.html#albums">Επιστροφή στις συλλογές</a>
+  </section>
+
+  <article class="album-detail hidden" id="album-detail">
+    <header class="album-hero" id="album-hero">
+      <div class="album-hero-overlay">
+        <p class="album-label" id="album-label"></p>
+        <h1 class="album-title" id="album-title"></h1>
+        <p class="album-desc" id="album-desc"></p>
+        <p class="album-meta" id="album-meta"></p>
+      </div>
+    </header>
+
+    <p class="album-status hidden" id="album-empty">Δεν υπάρχουν φωτογραφίες σε αυτή τη συλλογή ακόμη.</p>
+
+    <section class="album-gallery" id="album-gallery" aria-label="Φωτογραφίες συλλογής"></section>
+  </article>
+</main>
+
+<!-- Lightbox -->
+<div class="lightbox hidden" id="lightbox" role="dialog" aria-modal="true" aria-label="Προβολή φωτογραφίας">
+  <button class="lightbox-close" id="lightbox-close" type="button" aria-label="Κλείσιμο">&times;</button>
+  <button class="lightbox-nav lightbox-prev" id="lightbox-prev" type="button" aria-label="Προηγούμενη">‹</button>
+  <figure class="lightbox-figure">
+    <img class="lightbox-img" id="lightbox-img" alt="" />
+    <figcaption class="lightbox-caption" id="lightbox-caption"></figcaption>
+  </figure>
+  <button class="lightbox-nav lightbox-next" id="lightbox-next" type="button" aria-label="Επόμενη">›</button>
+  <span class="lightbox-counter" id="lightbox-counter"></span>
+</div>
+
+<script type="module" src="js/album.js"></script>
+</body>
+</html>

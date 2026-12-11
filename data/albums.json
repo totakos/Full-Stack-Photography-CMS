@@ -1,0 +1,29 @@
+[
+  {
+    "label": "— Wildlife —",
+    "name": "Άγρια Ζωή",
+    "slug": "wildlife",
+    "count": "38 φωτογραφίες",
+    "cover": "https://images.unsplash.com/photo-1564349683136-77e08dba1ef7?w=1200&q=85",
+    "order": 0,
+    "published": true
+  },
+  {
+    "label": "— Ocean —",
+    "name": "Ωκεανός",
+    "slug": "ocean",
+    "count": "52 φωτογραφίες",
+    "cover": "https://images.unsplash.com/photo-1505142468610-359e7d316be0?w=1200&q=85",
+    "order": 1,
+    "published": true
+  },
+  {
+    "label": "— Mountains —",
+    "name": "Βουνά",
+    "slug": "mountains",
+    "count": "47 φωτογραφίες",
+    "cover": "https://images.unsplash.com/photo-1464822759023-fed622ff2c3b?w=1200&q=85",
+    "order": 2,
+    "published": true
+  }
+]

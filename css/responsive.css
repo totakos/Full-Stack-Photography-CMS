@@ -1,0 +1,13 @@
+@media (max-width: 900px) {
+  nav, nav.scrolled { padding: 1.25rem 1.5rem; }
+  .nav-links { gap: 1.25rem; }
+  .nav-links a { font-size: 0.68rem; }
+  .albums-3d { padding: 5rem 1.5rem 2rem; }
+  .stage { margin: 0 -1.5rem; }
+  .arrow-left { left: 1rem; }
+  .arrow-right { right: 1rem; }
+  .arrow { width: 48px; height: 48px; }
+  .bio { padding: 5rem 1.5rem; }
+  footer { padding: 2rem 1.5rem; flex-direction: column; gap: 1.25rem; text-align: center; }
+  .albums-header { flex-direction: column; align-items: flex-start; gap: 0.5rem; }
+}

@@ -1,0 +1,304 @@
+// Prisma schema for the photographer CMS.
+// Read-only public API for now: admin writes, auth and uploads come later.
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ---------------------------------------------------------------------------
+// Enums
+// ---------------------------------------------------------------------------
+
+enum MediaType {
+  IMAGE
+  VIDEO
+  MODEL_3D
+}
+
+enum ContactStatus {
+  NEW
+  READ
+  REPLIED
+  ARCHIVED
+}
+
+enum AdminRole {
+  ADMIN
+  EDITOR
+  SUPERADMIN
+}
+
+// ---------------------------------------------------------------------------
+// Media — central table for every uploaded/remote asset
+// ---------------------------------------------------------------------------
+
+model MediaAsset {
+  id                 String    @id @default(cuid())
+  type               MediaType
+  url                String
+  secureUrl          String?
+  cloudinaryPublicId String?
+  originalFilename   String?
+  mimeType           String?
+  format             String?
+  width              Int?
+  height             Int?
+  bytes              Int?
+  durationSeconds    Float?
+  altText            String?
+  createdAt          DateTime  @default(now())
+  updatedAt          DateTime  @updatedAt
+  deletedAt          DateTime?
+
+  // Back-relations (named because several FKs point at MediaAsset)
+  heroVideoFor       HomeContent[] @relation("HomeHeroVideo")
+  heroPosterFor      HomeContent[] @relation("HomeHeroPoster")
+  bioPortraitFor     HomeContent[] @relation("HomeBioPortrait")
+  albumCoverFor      Album[]       @relation("AlbumCover")
+  photoFor           Photo[]       @relation("PhotoAsset")
+  albumBackgroundFor AlbumMedia[]  @relation("AlbumBackgroundAsset")
+  threeDAssetFor     ThreeDAsset[] @relation("ThreeDMainAsset")
+  threeDPreviewFor   ThreeDAsset[] @relation("ThreeDPreviewAsset")
+  videoItemVideoFor  VideoItem[]   @relation("VideoItemVideo")
+  videoItemPosterFor VideoItem[]   @relation("VideoItemPoster")
+
+  @@index([type])
+  @@index([deletedAt])
+  @@index([deletedAt, createdAt])
+  @@index([type, deletedAt, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Singletons — homepage content and global site settings
+// ---------------------------------------------------------------------------
+
+model HomeContent {
+  id                  String   @id @default(cuid())
+  heroOverline        String
+  heroTitle           String
+  heroHighlightedWord String?
+  heroSubtitle        String
+  heroVideoAssetId    String?
+  heroPosterAssetId   String?
+  bioTitle            String
+  bioQuote            String
+  bioText             String
+  bioPortraitAssetId  String?
+  createdAt           DateTime @default(now())
+  updatedAt           DateTime @updatedAt
+
+  heroVideoAsset   MediaAsset? @relation("HomeHeroVideo", fields: [heroVideoAssetId], references: [id], onDelete: SetNull)
+  heroPosterAsset  MediaAsset? @relation("HomeHeroPoster", fields: [heroPosterAssetId], references: [id], onDelete: SetNull)
+  bioPortraitAsset MediaAsset? @relation("HomeBioPortrait", fields: [bioPortraitAssetId], references: [id], onDelete: SetNull)
+}
+
+model SiteSettings {
+  id              String   @id @default(cuid())
+  brandFirstName  String
+  brandLastName   String
+  contactEmail    String
+  instagramUrl    String?
+  behanceUrl      String?
+  footerCopyright String
+  createdAt       DateTime @default(now())
+  updatedAt       DateTime @updatedAt
+}
+
+// ---------------------------------------------------------------------------
+// Albums & photos
+// ---------------------------------------------------------------------------
+
+model Album {
+  id           String    @id @default(cuid())
+  title        String
+  label        String
+  slug         String    @unique
+  description  String?
+  countText    String?
+  coverAssetId String?
+  orderIndex   Int       @default(0)
+  isPublished  Boolean   @default(false)
+  createdAt    DateTime  @default(now())
+  updatedAt    DateTime  @updatedAt
+  deletedAt    DateTime?
+
+  coverAsset      MediaAsset?  @relation("AlbumCover", fields: [coverAssetId], references: [id], onDelete: SetNull)
+  photos          Photo[]
+  backgroundMedia AlbumMedia[]
+
+  @@index([isPublished, deletedAt, orderIndex])
+  @@index([deletedAt, orderIndex])
+}
+
+model Photo {
+  id          String    @id @default(cuid())
+  albumId     String
+  assetId     String
+  caption     String?
+  altText     String?
+  orderIndex  Int       @default(0)
+  isPublished Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  album Album      @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  asset MediaAsset @relation("PhotoAsset", fields: [assetId], references: [id], onDelete: Restrict)
+
+  @@index([albumId, isPublished, deletedAt, orderIndex])
+  @@index([albumId, deletedAt, orderIndex])
+}
+
+model AlbumMedia {
+  id          String    @id @default(cuid())
+  albumId     String
+  assetId     String
+  title       String?
+  caption     String?
+  sortOrder   Int       @default(0)
+  isPublished Boolean   @default(true)
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  deletedAt   DateTime?
+
+  album Album      @relation(fields: [albumId], references: [id], onDelete: Cascade)
+  asset MediaAsset @relation("AlbumBackgroundAsset", fields: [assetId], references: [id], onDelete: Restrict)
+
+  @@index([albumId, isPublished, deletedAt, sortOrder])
+  @@index([albumId, deletedAt, sortOrder])
+  @@index([assetId, deletedAt])
+}
+
+// ---------------------------------------------------------------------------
+// Videos / Films
+// ---------------------------------------------------------------------------
+
+model VideoItem {
+  id            String    @id @default(cuid())
+  title         String
+  slug          String    @unique
+  description   String?
+  videoAssetId  String
+  posterAssetId String?
+  orderIndex    Int       @default(0)
+  isPublished   Boolean   @default(false)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  deletedAt     DateTime?
+
+  videoAsset  MediaAsset  @relation("VideoItemVideo", fields: [videoAssetId], references: [id], onDelete: Restrict)
+  posterAsset MediaAsset? @relation("VideoItemPoster", fields: [posterAssetId], references: [id], onDelete: SetNull)
+
+  @@index([isPublished, deletedAt, orderIndex])
+  @@index([deletedAt, orderIndex])
+}
+
+// ---------------------------------------------------------------------------
+// 3D object settings
+// ---------------------------------------------------------------------------
+
+model ThreeDAsset {
+  id               String    @id @default(cuid())
+  name             String
+  description      String?
+  modelAssetId     String
+  thumbnailAssetId String?
+  isActive         Boolean   @default(false)
+  isPublished      Boolean   @default(false)
+  createdAt        DateTime  @default(now())
+  updatedAt        DateTime  @updatedAt
+  deletedAt        DateTime?
+
+  modelAsset     MediaAsset  @relation("ThreeDMainAsset", fields: [modelAssetId], references: [id], onDelete: Restrict)
+  thumbnailAsset MediaAsset? @relation("ThreeDPreviewAsset", fields: [thumbnailAssetId], references: [id], onDelete: SetNull)
+
+  @@index([isActive, isPublished, deletedAt])
+  @@index([deletedAt, isActive, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Contact messages (written by the public form later)
+// ---------------------------------------------------------------------------
+
+model ContactMessage {
+  id        String        @id @default(cuid())
+  name      String
+  email     String
+  message   String
+  status    ContactStatus @default(NEW)
+  createdAt DateTime      @default(now())
+  deletedAt DateTime?
+
+  @@index([status, createdAt])
+  @@index([deletedAt, createdAt])
+  @@index([status, deletedAt, createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Audit log (admin change tracking later)
+// ---------------------------------------------------------------------------
+
+model AuditLog {
+  id         String   @id @default(cuid())
+  action     String
+  entityType String
+  entityId   String?
+  metadata   Json?
+  createdAt  DateTime @default(now())
+
+  @@index([entityType, entityId])
+  @@index([createdAt])
+}
+
+// ---------------------------------------------------------------------------
+// Admin authentication (magic-link login + server-side sessions)
+// ---------------------------------------------------------------------------
+
+model AdminUser {
+  id        String    @id @default(cuid())
+  email     String    @unique
+  name      String?
+  role      AdminRole @default(ADMIN)
+  isActive  Boolean   @default(true)
+  createdAt DateTime  @default(now())
+  updatedAt DateTime  @updatedAt
+
+  magicTokens MagicLoginToken[]
+  sessions    AdminSession[]
+}
+
+model MagicLoginToken {
+  id          String    @id @default(cuid())
+  adminUserId String
+  tokenHash   String    @unique
+  expiresAt   DateTime
+  usedAt      DateTime?
+  createdAt   DateTime  @default(now())
+  createdIp   String?
+
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId])
+  @@index([expiresAt])
+}
+
+model AdminSession {
+  id               String    @id @default(cuid())
+  adminUserId      String
+  sessionTokenHash String    @unique
+  expiresAt        DateTime
+  revokedAt        DateTime?
+  createdAt        DateTime  @default(now())
+  lastUsedAt       DateTime?
+  createdIp        String?
+
+  adminUser AdminUser @relation(fields: [adminUserId], references: [id], onDelete: Cascade)
+
+  @@index([adminUserId])
+  @@index([expiresAt])
+}
